@@ -1,0 +1,346 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+    <link rel="stylesheet" type="text/css" href="css/dark.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+    <title>努力道兔模拟器</title>
+</head>
+<body id="body" class="dark">
+    <div class="w3-margin">
+        <h1>努力道兔模拟器</h1>
+        <div style="width: 1220px; height: 600px">
+            <div class="panel w3-padding" style="width: 300px; height: auto; float: left">
+                <span id="deathText">
+                    <div style="font-size: large; color: red">生命已走到尽头</div>
+                    <div class="sidebar-element" style="color: gray">你的寿命已到上限，请在离世之前借助系统重生</div>
+                </span>
+
+                <div class="" style="font-size: large">年龄 <span id="ageDisplay">14</span> 岁　第 <span id="dayDisplay">0</span> 天</div>
+                <div class="sidebar-element" style="color: gray">寿命：<span id="lifespanDisplay">70</span> 年</div>
+
+                <button id="pauseButton" class="w3-button button sidebar-element" onClick="setPause()">暂停</button>
+
+                <span id="automation" class="inline" style="margin-left: 8px">
+                    <span>
+                        <div class="inline">自动晋升</div>
+                        <input type="checkbox" class="inline" id="autoPromote">
+                    </span>
+                    </br>
+                    <span>
+                        <div class="inline">自动学习</div>
+                        <input type="checkbox" class="inline sidebar-element" id="autoLearn">
+                    </span>
+                </span>
+
+                <div style="font-size: large" id="coinDisplay">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div style="color: gray">余额（人民币）</div>
+
+                <ul class="sidebar-element" style="padding-left: 20px;">
+                    <li><span style="color: rgb(9, 160, 230)">每日净收支: </span ><b id="signDisplay"></b><span id="netDisplay">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span></li>
+                    <li><span style="color: green">每日收入: </span><span id="incomeDisplay">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span></li>
+                    <li><span style="color: red">每日开支: </span><span id="expenseDisplay">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span></li>
+                </ul>
+
+                <span id="quickTaskDisplay">
+                    <div style="width: 230px" class="small-margin inline job progress-bar progressBar">
+                        <div class="progress-fill progressFill" style="background-color:rgb(225, 165, 0)"></div>
+                        <div class="progress-text name">任务</div>
+                    </div>
+                    <div class="sidebar-element" style="color: gray">当前工作</div>
+
+                    <div style="width: 230px" class="small-margin skill progress-bar progressBar">
+                        <div class="progress-fill progressFill" style="background-color:rgb(225, 165, 0)"></div>
+                        <div class="progress-text name">任务</div>
+                    </div>
+                    <div class="sidebar-element" style="color: gray">当前技能</div>
+                </span>
+
+                <div style="font-size: large"><span style="color: rgb(15, 105, 207)">幸福感: </span><span id="happinessDisplay"></span></div>
+                <div style="color: gray" class="sidebar-element">影响所有经验获取</div>
+
+                <span id="evilInfo">
+                    <div style="font-size: large"><span style="color: rgb(200, 0, 0)">系统能量: </span><span id="evilDisplay"></span></div>
+                    <div style="color: gray" class="sidebar-element">影响系统权限技能的经验获取</div>
+                </span>
+
+                <!--
+                <span id="scheduling">
+                    <div style="font-size: large">时间分配</div>
+                    <div style="color: gray" class="sidebar-element">在职业与技能之间分配时间</div>
+                    <span style="height: 30px">
+                        <p style="width: 5px">工作</br>(32%)</p>
+                        <input id="schedulingSlider" class="slider" type="range" min="0" max="100" value="0">
+                        <p style="width: 5px">技能</br>(68%)</p>
+                    </span>
+                </span>
+                -->
+
+                <span id="timeWarping">
+                    <div style="font-size: large"><span style="color: rgb(204, 34, 219)">时间加速: </span><span id="timeWarpingDisplay"></span></div>
+                    <div style="color: gray">影响游戏速度</div>
+                    <button id="timeWarpingButton" class="w3-button button sidebar-element" style="margin-top: 5px; width:150px" onClick="setTimeWarping()">开启加速</button>
+                </span>
+            </div>
+
+            <div class="panel w3-margin-left" style="width: 900px; height: 40px; float: left">
+                <div class="w3-button w3-bar-item tabButton" id="jobTabButton" onClick="setTab(this, 'jobs')">工作</div>
+                <div class="w3-button w3-bar-item tabButton" onClick="setTab(this, 'skills')">技能</div>
+                <div class="w3-button w3-bar-item tabButton" id="shopTabButton" onClick="setTab(this, 'shop')">商店</div>
+                <div class="w3-button w3-bar-item tabButton" id="rebirthTabButton" onClick="setTab(this, 'rebirth')">系统</div>
+                <div class="w3-button w3-bar-item tabButton" onClick="setTab(this, 'intro')">游戏介绍</div>
+                <div class="w3-button w3-bar-item tabButton" onClick="setTab(this, 'settings')" style="float: right">设置</div>
+            </div>
+
+            <div class="panel w3-margin-left w3-margin-top w3-padding" style="width: 900px; height: auto; float: left">
+                <template class="headerRowTaskTemplate">
+                    <tr>
+                        <th class="category" style="width: 250px">工作</th>
+                        <th>等级</th>
+                        <th class="valueType">数值类型</th>
+                        <th>经验/天</th>
+                        <th>剩余经验</th>
+                        <th class="maxLevel">最高等级</th>
+                        <th class="skipSkill">跳过</th>
+                    </tr>
+                </template>
+
+                <template class="headerRowItemTemplate">
+                    <tr>
+                        <th class="category" style="width: 250px">物品</th>
+                        <th style="width: 100px">启用</th>
+                        <th style="width: 250px">效果</th>
+                        <th>开支/天</th>
+                    </tr>
+                </template>
+
+                <template class="rowTaskTemplate">
+                    <tr>
+                        <td>
+                            <div class="progress-bar progressBar tooltip">
+                                <div class="progress-fill progressFill"></div>
+                                <div class="progress-text name">任务</div>
+                                <span class="tooltipText"></span>
+                            </div>
+                        </td>
+                        <td class="level">等级</td>
+                        <td class="value">
+                            <div class="effect"></div>
+                            <div class="income">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </td>
+                        <td class="xpGain">经验/天</td>
+                        <td class="xpLeft">剩余经验</td>
+                        <td class="maxLevel">最高等级</td>
+                        <td class="skipSkill">
+                            <input class="checkbox" type="checkbox"></input>
+                        </td>
+                    </tr>
+                </template>
+
+                <template class="rowItemTemplate">
+                    <tr>
+                        <td>
+
+                            <button class="button item-button tooltip">
+                                <span class="name"></span>
+                                <span class="tooltipText">提示</span>
+                            </button>
+
+                        </td>
+                        <td>
+                            <div class="w3-border w3-circle" style="width: 40px; height: 40px; padding: 7px">
+                                <div class="active w3-circle" style="width: 24px; height: 24px;"></div>
+                            </div>
+                        </td>
+                        <td class="effect"></td>
+                        <td class="expense">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </td>
+                    </tr>
+                </template>
+
+                <template class="requiredRowTemplate">
+                    <td class="w3-text-gray" style="padding-left: 16px" colspan=5>
+                        需要：
+                        <span class="value" colspan=5>
+                            <span class="levels"></span>
+                            <span class="coins">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                            <span style="color: rgb(200, 0, 0)" class="evil"></span>
+                        </span>
+                    </td>
+                </template>
+
+                <div class="tab" id="jobs">
+                    <table id="jobTable" class="w3-table w3-bordered">
+                    </table>
+                </div>
+
+                <div class="tab" id="skills">
+                    <table id="skillTable" class="w3-table w3-bordered">
+                    </table>
+                </div>
+
+                <div class="tab" id="shop">
+                    <table id="itemTable" class="w3-table w3-bordered">
+                    </table>
+                </div>
+
+                <div class="tab" id="rebirth">
+                    <ul>
+                        <li style="margin: 8px;">
+                            25 岁那年，平凡生活的你在放学路上捡到了一部屏幕碎裂的旧手机。它自己亮了起来，弹出一行字：「叮！人生逆袭系统绑定成功。」你以为是恶作剧，却还是把它揣进了口袋——这一揣，就是一辈子。
+                        </li>
+                        <li style="margin: 8px;" id="rebirthNote1">
+                            45 岁生日那天，系统突然不受控制地震动起来。屏幕上浮现出一行陌生的进度条：「系统更新中…… 42%」。你诧异地盯着它，却什么也没发生。
+                        </li>
+                        <li style="margin: 8px;" id="rebirthNote2">
+                            <div style="margin-bottom: 8px">
+                                65 岁生日那天，系统再一次震动。这次屏幕裂开一道光缝，一个机械音在脑中响起：「检测到宿主寿命即将耗尽。是否绑定系统，重启人生？」
+                            </div>
+                            <i style="color: grey">
+                                绑定系统会让你重生，一切等级与金币都会归零。但你会获得对应职业与技能的<b>经验倍率</b>：<b>1 + 该技能或职业的最高等级 / 10</b>。这意味着你重新学习一切的速度会远快于上一世。<span style="color: rgb(200, 0, 0)">
+                                某种直觉告诉你：如果活满整整 <b>两个世纪</b>，这个系统或许还会展现出真正的形态……</span>
+                            </i>
+                            </br>
+                            <button class="w3-button button" style="margin-bottom: 8px; margin-top: 8px" onClick="rebirthOne()">绑定系统 · 重生</button>
+                            </br>
+                        </li>
+                        <li style="margin: 8px;" id="rebirthNote3">
+                            <div style="margin-bottom: 8px;">
+                                你的直觉没错。当你活到 200 岁的那一刻，系统发出一阵不祥的嗡鸣。屏幕上的光缝裂成一张嘴，开始尖笑，并说道：「你竟然走到这里了……准备好拥抱系统了吗？」
+                            </div>
+                            <i style="color: rgb(200, 0, 0)">
+                                如果你选择拥抱系统，你所有的等级、金币，乃至最高等级都会被清空。你将如白纸般重生。但你会解锁全新的系统权限技能，并获得
+                                <b><span id="evilGainDisplay"></span> 点系统能量</b>，深刻影响你今后的每一世。
+                            </i>
+                            </br>
+                                <button class="w3-button button" style="margin-bottom: 8px; margin-top: 8px" onClick="rebirthTwo()">拥抱系统</button>
+                            </br>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab" id="intro" style="max-height: 560px; overflow-y: auto; padding-right: 12px; line-height: 1.7">
+                    <h2 style="margin-top: 4px">努力道兔模拟器 · 游戏介绍</h2>
+                    <p>《努力道兔模拟器》是一款在浏览器中运行的文字放置类增量游戏。你是一只平凡的小兔，过着再普通不过的日子——直到 25 岁那年捡到一部碎屏手机，从此被「人生逆袭系统」绑上贼船。从校园到职场，从社团到科研，一边升学求职、攒钱置家，一边修炼技能、延年益寿，最终把自己锻造成究极的兔生赢家。三条发展路线完全开放——走哪条路，由你决定。</p>
+
+                    <h3>一、核心玩法</h3>
+                    <p>游戏以「天」为单位自动推进。你同时拥有一份<b>当前工作</b>和一项<b>当前技能</b>，二者会随时间自动累积经验并升级。工作每天产出金币，技能和物品则提供各种增益。你需要在左侧边栏观察余额、收支、幸福感与年龄，在「工作 / 技能」两个标签页中切换目标，在「商店」里购置房产与物品。</p>
+                    <ul>
+                        <li><b>等级</b>越高，工作收入越高（收入随等级按对数增长），升级所需经验也随之增加。</li>
+                        <li><b>解锁</b>采用递进条件：高一级职业/技能需要你把前置目标练到指定等级，或拥有足够金币、年龄、系统能量。解锁进度会显示在每一组的底部。</li>
+                        <li><b>收支平衡</b>很关键：房产和物品每天都要花钱维持。一旦金币跌破零就会破产，被打回「无家可归」并失去所有购置品。</li>
+                    </ul>
+
+                    <h3>二、三条人生路线</h3>
+                    <ul>
+                        <li><b>校园时光</b>：平凡兔 → 值日生 → 课代表 → 社团干事 → 学生会干部 → 校园代理。门槛低、上手快，收入平稳，是积累第一桶金的稳妥选择。</li>
+                        <li><b>职场生涯</b>：实习生 → 试用期员工 → 正式员工 → 部门主管 → 部门经理 → 总监 → 副总裁 → CEO。收入高但竞争激烈，需要堆体能、职场策略和脑力，后期能执掌商业帝国。</li>
+                        <li><b>学术之路</b>：本科生 → 硕士生 → 博士生 → 研究员 → 教授 → 大学校长。前途最远大，前期需要专注力与冥想打底，之后靠脑力一路登顶，终极职业收入最高。</li>
+                    </ul>
+
+                    <h3>三、四大技能体系</h3>
+                    <ul>
+                        <li><b>基础素质</b>：专注力（技能经验）、执行力（工作经验）、议价（降低开支）、冥想（幸福感）。万丈高楼平地起，几乎所有路线都离不开它们。</li>
+                        <li><b>身体素质</b>：体能（职场薪水）、职场策略（职场经验）、肌肉记忆（体能经验）。想在职场里拼得动、升得快就练这些。</li>
+                        <li><b>系统觉醒</b>：脑力（学术经验）、养生（延长寿命）、时间加速（游戏速度）、超级养生（大幅延长寿命）。学术路线与长生的核心。</li>
+                        <li><b>系统权限</b>：系统加持（全经验）、系统亲和（系统能量获取）、气场（降低开支）、系统改造（全经验）、深度冥想（系统能量获取）、系统红包（工作收入）。需要在 200 岁时拥抱系统才能解锁，风险与回报并存。</li>
+                    </ul>
+
+                    <h3>四、幸福感与系统能量</h3>
+                    <p><b>幸福感</b>会乘以你获得的所有经验，由冥想、家政阿姨和当前房产共同决定。住得越好、心情越佳，升级越快——别只顾赚钱而睡公园长椅。<b>系统能量</b>是拥抱系统后才显现的力量，会大幅强化系统权限系技能，需要通过在 200 岁时拥抱系统、或提升「系统亲和 / 深度冥想」来积累。</p>
+
+                    <h3>五、房产与物品（商店）</h3>
+                    <p>房产（无家可归 → 合租床位 → 城中村单间 → 一居室 → 两居室 → 商品房 → 大平层 → 顶层复式）决定幸福感倍率，但每天开支也水涨船高。物品则提供针对性加成：课本、电脑桌、电子书库加快技能经验；健身卡加快体能；学习机加快工作；职业证书加快职场经验；家政阿姨提升幸福；智能手表加快学术经验。买不起的解锁项会在商店里显示所需金币。</p>
+
+                    <h3>六、重生：系统的秘密（重中之重）</h3>
+                    <p>寿命有限，但系统给了你重来的机会。到「系统」标签查看剧情与条件：</p>
+                    <ul>
+                        <li><b>25 岁</b>：捡到系统，「系统」标签解锁。</li>
+                        <li><b>65 岁</b>：系统提示可<b>绑定重生</b>。等级、金币归零，但每个工作/技能都会按「1 + 其历史最高等级 / 10」获得永久经验倍率——兔生一世更比一世快。</li>
+                        <li><b>200 岁</b>：系统显露真身，可以选择<b>拥抱系统</b>。等级、金币、历史最高等级全部清空，换来全新技能分支与系统能量，开启系统权限路线。</li>
+                    </ul>
+                    <p>提示：重生前尽量把关键技能练到尽可能高的等级，这样下一世的倍率收益最大。养生与超级养生能让你活得更久，从而积累更多等级。</p>
+
+                    <h3>七、自动化与加速</h3>
+                    <p>20 岁解锁自动晋升与自动学习：前者在新工作满足解锁条件后自动跳槽，后者自动把经验投给尚未跳过、等级最低的可用技能（勾选技能行的「跳过」可排除）。博士生等级达标后解锁时间加速，可在侧边栏开关加速，大幅提升整体节奏。</p>
+
+                    <h3>八、新手入门建议</h3>
+                    <ol>
+                        <li>先把「专注力」练到 5 级解锁「执行力」，再慢慢推「议价」和「冥想」，控制开支、稳住幸福。</li>
+                        <li>从平凡兔干起，沿校园时光升到学生会干部/校园代理，攒钱买第一处房产和课本。</li>
+                        <li>体能到 5 级即可开启职场生涯；专注力与冥想各 200 级可踏上学术之路。</li>
+                        <li>留意寿命，临死前记得绑定系统重生；每次重生都让下一世更快。</li>
+                        <li>活到 200 岁拥抱系统，解锁系统权限，追求终极形态。</li>
+                    </ol>
+
+                    <h3>九、存档与设置</h3>
+                    <p>游戏每 3 秒自动保存到浏览器本地。「设置」中可导入/导出存档（Base64 文本，方便备份或换设备）、切换亮/暗模式，或彻底重置游戏。</p>
+                    <p style="color: gray; font-size: small">原作：Ihtasham42　·　本作为「努力道兔模拟器」中文魔改版</p>
+                </div>
+
+                <div class="tab" id="settings">
+                    <ul>
+                        <li>
+                            <h2>导入/导出存档</h2>
+                            <button class="w3-button button" onClick="importGameData()">导入</button>
+                            <button class="w3-button button" onClick="exportGameData()">导出</button>
+                            <form style="margin-top: 16px">
+                                <input id="importExportBox" type="text" style="width:300px; height:30px"></input>
+                            </form>
+                        </li>
+                        <li>
+                            <h2>切换亮色/暗色模式</h2>
+                            <button class="w3-button button" onClick="setLightDarkMode()">切换</button>
+                        </li>
+                        <li>
+                            <h2>彻底重置游戏</h2>
+                            <button class="w3-button button w3-red" onClick="resetGameData()">重置</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script type="text/javascript" src="js/HackTimer.js"></script>
+<script type="text/javascript" src="js/classes.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+
+</html>
