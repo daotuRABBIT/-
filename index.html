@@ -1,158 +1,209 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>道兔的花园</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #f8c8dc, #a2d2ff);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* 花瓣效果 */
-        .petal {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: #ffb6c1;
-            border-radius: 50% 0 50% 50%;
-            opacity: 0.7;
-            animation: fall linear infinite;
-        }
-        
-        @keyframes fall {
-            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.8; }
-            90% { opacity: 0.6; }
-            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-        }
-        
-        .container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            width: 90%;
-            max-width: 500px;
-            z-index: 1;
-        }
-        
-        h1 {
-            color: #ff6b8b;
-            margin-bottom: 30px;
-            font-size: 2.2rem;
-        }
-        
-        .nav-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .nav-btn {
-            display: block;
-            padding: 18px 25px;
-            background: linear-gradient(to right, #ff9a9e, #fad0c4);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.2);
-        }
-        
-        .nav-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
-        }
-        
-        .nav-btn:nth-child(2) {
-            background: linear-gradient(to right, #a18cd1, #fbc2eb);
-        }
-        
-        .nav-btn:nth-child(3) {
-            background: linear-gradient(to right, #fad0c4, #a2d2ff);
-        }
-        
-        .footer {
-            margin-top: 30px;
-            color: #666;
-            font-size: 0.9rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>道兔的花园</title>
+  <style>
+    /* ===== 蓝白色系 · 北极兔卡通背景 ===== */
+    :root{
+      --blue:#2b7cd3;
+      --blue-deep:#164c8c;
+      --blue-light:#eaf4ff;
+      --ink:#173b61;
+      --ink-soft:#52769b;
+      --glass:rgba(255,255,255,.78);
+      --line:rgba(43,124,211,.24);
+      --shadow:0 10px 30px rgba(22,76,140,.14);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{min-height:100%}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+      color:var(--ink);
+      background:#dcecff;
+      overflow-x:hidden;
+      min-height:100dvh;
+    }
+    /* 背景图独立一层，方便整页铺满且不被内容遮挡 */
+    .bg{
+      position:fixed;inset:0;z-index:-2;
+      background:url('bg-rabbit.jpg') center 24% / cover no-repeat;
+    }
+    .bg-veil{
+      position:fixed;inset:0;z-index:-1;
+      background:linear-gradient(180deg,rgba(238,247,255,.72) 0%,rgba(224,239,255,.40) 46%,rgba(232,244,255,.75) 100%);
+    }
+    /* 轻轻飘落的雪点，呼应雪地里的北极兔 */
+    #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .flake{
+      position:absolute;top:-12px;border-radius:50%;
+      background:rgba(255,255,255,.85);
+      box-shadow:0 0 6px rgba(43,124,211,.25);
+      animation:fall linear infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-20px) translateX(0);opacity:0}
+      10%{opacity:.9}
+      90%{opacity:.7}
+      100%{transform:translateY(105vh) translateX(28px);opacity:0}
+    }
+
+    .wrap{
+      position:relative;z-index:1;
+      max-width:760px;margin:0 auto;
+      padding:clamp(16px,4vw,32px) 14px 40px;
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .hero{
+      background:var(--glass);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.9);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:clamp(18px,4vw,28px) 18px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block;font-size:11px;letter-spacing:.16em;
+      color:var(--blue);background:rgba(43,124,211,.1);
+      border:1px solid var(--line);border-radius:999px;
+      padding:4px 12px;margin-bottom:12px;
+    }
+    .hero h1{
+      font-size:clamp(24px,6vw,34px);letter-spacing:.08em;
+      color:var(--blue-deep);margin-bottom:10px;
+    }
+    .hero p{
+      font-size:clamp(13px,3.4vw,15px);color:var(--ink-soft);
+      line-height:1.8;
+    }
+    .hero .divider{
+      width:64px;height:3px;border-radius:3px;margin:14px auto 0;
+      background:linear-gradient(90deg,transparent,var(--blue),transparent);
+    }
+
+    .section-title{
+      display:flex;align-items:center;gap:8px;
+      font-size:13px;font-weight:600;color:var(--blue-deep);
+      padding:0 4px;
+    }
+    .section-title::before{
+      content:'';width:4px;height:14px;border-radius:2px;background:var(--blue);
+    }
+    .nav-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:11px;
+    }
+    .nav-btn{
+      display:flex;align-items:center;gap:12px;
+      min-height:62px;padding:12px 16px;
+      text-decoration:none;
+      color:var(--blue-deep);
+      background:rgba(255,255,255,.86);
+      border:1px solid var(--line);
+      border-radius:14px;
+      box-shadow:0 4px 14px rgba(22,76,140,.08);
+      font-size:15px;font-weight:600;
+      transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+    }
+    .nav-btn:hover{
+      transform:translateY(-2px);
+      background:#fff;
+      box-shadow:0 8px 20px rgba(43,124,211,.2);
+    }
+    .nav-btn:active{transform:scale(.98)}
+    .nav-btn .ico{
+      width:34px;height:34px;flex:none;border-radius:10px;
+      display:grid;place-items:center;font-size:18px;
+      background:var(--blue-light);
+      border:1px solid var(--line);
+    }
+    .nav-btn .txt{flex:1;min-width:0}
+    .nav-btn .sub{
+      display:block;font-size:11px;font-weight:400;color:var(--ink-soft);
+      margin-top:2px;
+    }
+    .nav-btn .arrow{color:var(--blue);opacity:.65;font-size:16px}
+    /* 主要入口用实心蓝白按钮 */
+    .nav-btn.primary{
+      background:linear-gradient(135deg,#3c94e8,#1d63b8);
+      color:#fff;border-color:rgba(255,255,255,.35);
+      box-shadow:0 6px 18px rgba(29,99,184,.28);
+    }
+    .nav-btn.primary .ico{
+      background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);
+    }
+    .nav-btn.primary .sub{color:rgba(255,255,255,.82)}
+    .nav-btn.primary .arrow{color:#fff;opacity:.9}
+    .nav-btn.primary:hover{background:linear-gradient(135deg,#4ba2f4,#246fc9)}
+
+    footer{
+      text-align:center;font-size:12px;color:var(--ink-soft);
+      padding:12px 0 0;
+    }
+    @media(max-width:420px){
+      .nav-grid{grid-template-columns:1fr}
+      .nav-btn{min-height:56px}
+    }
+  </style>
 </head>
 <body>
-    <!-- 花瓣效果 -->
-    <div id="petals"></div>
-    
-    <div class="container">
-       <h1>北极兔唱着歌 说</h1>
-        <h1>十年的前路不算太曲折</h1>
-        <div class="nav-buttons">
-            <a href="Iwantsay.html" class="nav-btn">待开发</a>
-            <a href="Iwantsee.html" class="nav-btn">待开发</a>
-            <a href="Iwantdo.html" class="nav-btn">待开发</a>
-            <a href="1.html" class="nav-btn">道兔的宝藏库</a>
-            <a href="rabbithit.html" class="nav-btn">道兔战斗小游戏</a>
-            <a href="https://moonrabbit-valley.app.workbuddy.host/?sharecode=WH65RAN3PD" class="nav-btn">月兔谷</a>
-            <a href="https://polar-haredt.github.io/mine/" class="nav-btn">待开发</a>
-        </div>
-        
-        <div class="footer">
-            在飞雪中起舞
-        </div>
-    </div>
+  <div class="bg"></div>
+  <div class="bg-veil"></div>
+  <div id="snow" aria-hidden="true"></div>
 
-    <script>
-        // 创建花瓣效果
-        function createPetals() {
-            const container = document.getElementById('petals');
-            const petalCount = 20;
-            
-            for (let i = 0; i < petalCount; i++) {
-                const petal = document.createElement('div');
-                petal.className = 'petal';
-                
-                // 随机位置
-                const left = Math.random() * 100;
-                petal.style.left = left + 'vw';
-                
-                // 随机大小
-                const size = 10 + Math.random() * 20;
-                petal.style.width = size + 'px';
-                petal.style.height = size + 'px';
-                
-                // 随机颜色
-                const colors = ['#ffb6c1', '#ff9a9e', '#a18cd1', '#fbc2eb'];
-                petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                
-                // 随机动画延迟和持续时间
-                const delay = Math.random() * 5;
-                const duration = 3 + Math.random() * 7;
-                petal.style.animationDelay = delay + 's';
-                petal.style.animationDuration = duration + 's';
-                
-                container.appendChild(petal);
-            }
-        }
-        
-        // 页面加载完成后创建花瓣
-        window.onload = createPetals;
-    </script>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">ARCTIC HARE · 道兔的花园</span>
+      <h1>道兔的花园</h1>
+      <p>北极兔唱着歌 说<br>十年的前路不算太曲折</p>
+      <div class="divider"></div>
+    </header>
+
+    <div class="section-title">这还很荒芜</div>
+    <nav class="nav-grid">
+      <a class="nav-btn primary" href="moonrabbit.html">
+        <span class="ico">🌙</span>
+        <span class="txt">月兔谷</span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="nav-btn primary" href="rabbithit.html">
+        <span class="ico">⚔️</span>
+        <span class="txt">道兔战斗小游戏</span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="nav-btn" href="道兔金曲回忆集.html">
+        <span class="ico">🎵</span>
+        <span class="txt">道兔金曲回忆集</span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="nav-btn" href="Iwantsay.html">
+        <span class="ico">💌</span>
+        <span class="txt">这里存着道兔未曾讲出的话</span>
+        <span class="arrow">›</span>
+      </a>
+    </nav>
+
+    <footer>在飞雪中起舞</footer>
+  </main>
+
+  <script>
+    // 轻量雪点，纯装饰，不挡点击
+    (function(){
+      var box=document.getElementById('snow'),n=18;
+      for(var i=0;i<n;i++){
+        var f=document.createElement('div');
+        f.className='flake';
+        var s=3+Math.random()*5;
+        f.style.width=f.style.height=s+'px';
+        f.style.left=(Math.random()*100)+'vw';
+        f.style.animationDuration=(6+Math.random()*8)+'s';
+        f.style.animationDelay=(-Math.random()*12)+'s';
+        box.appendChild(f);
+      }
+    })();
+  </script>
 </body>
 </html>
